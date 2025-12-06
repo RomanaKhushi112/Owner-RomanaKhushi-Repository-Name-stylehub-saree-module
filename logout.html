@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Logged out — Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+  <meta http-equiv="refresh" content="2;url=index.html">
+</head>
+<body>
+  <main class="container">
+    <h1>Logged out</h1>
+    <p>You have been logged out of the demo. Returning to home...</p>
+  </main>
+  <script>
+    sessionStorage.removeItem('demo_user');
+    // redirect done by meta refresh
+  </script>
+</body>
+</html>

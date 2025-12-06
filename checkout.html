@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Checkout — Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Style Hub</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Checkout</h1>
+    <div id="checkout-area"></div>
+  </main>
+
+  <footer class="site-footer"><small>Demo checkout — no payments.</small></footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function renderCheckout(){
+      const cart = getCart();
+      const area = document.getElementById('checkout-area');
+      if(cart.length===0){
+        area.innerHTML = '<p>Your cart is empty. <a href="shop.html">Shop now</a></p>';
+        return;
+      }
+      const total = cart.reduce((s,i)=>s + i.price*i.qty, 0);
+      area.innerHTML = `
+        <div class="checkout-grid">
+          <form id="order-form" class="card">
+            <h3>Shipping</h3>
+            <label>Full name<input name="name" required></label>
+            <label>Address<input name="address" required></label>
+            <label>City<input name="city" required></label>
+            <label>Email<input name="email" type="email" required></label>
+
+            <h3>Payment (Demo)</h3>
+            <label>Card number<input name="card" placeholder="4242 4242 4242 4242" required></label>
+            <label>Expiry<input name="exp" required></label>
+            <label>CVC<input name="cvc" required></label>
+
+            <div class="actions"><button class="btn" type="submit">Place order — $${total.toFixed(2)}</button></div>
+          </form>
+
+          <aside class="order-summary card">
+            <h4>Order summary</h4>
+            <div id="summary-items"></div>
+            <p class="total">Total: $${total.toFixed(2)}</p>
+          </aside>
+        </div>
+      `;
+      const summary = document.getElementById('summary-items');
+      cart.forEach(it=>{
+        summary.innerHTML += `<div class="summary-row">${it.title} × ${it.qty} — $${(it.price*it.qty).toFixed(2)}</div>`;
+      });
+
+      document.getElementById('order-form').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        // Simulate order processing
+        const form = new FormData(e.target);
+        const order = {
+          id: 'ORD' + Date.now(),
+          name: form.get('name'),
+          email: form.get('email'),
+          total,
+          items: cart,
+          date: new Date().toISOString()
+        };
+        // Save to localStorage history
+        const hist = JSON.parse(localStorage.getItem('demo_order_history')||'[]');
+        hist.push(order);
+        localStorage.setItem('demo_order_history', JSON.stringify(hist));
+        // Clear cart as per requirements
+        clearCart();
+        // Redirect to confirmation
+        location.href = 'order-confirmation.html?order=' + encodeURIComponent(order.id);
+      });
+    }
+    renderCheckout();
+  </script>
+</body>
+</html>

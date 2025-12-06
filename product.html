@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Product — Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Style Hub</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container" id="product-main">
+    <p id="back"><a href="shop.html">&larr; Back to collection</a></p>
+    <div id="product-area" class="product-area"></div>
+  </main>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || PRODUCTS[0].id;
+    const product = PRODUCTS.find(p=>p.id===id);
+    const area = document.getElementById('product-area');
+
+    function buildProduct(p){
+      area.innerHTML = `
+        <div class="product-card">
+          <img src="${p.image}" alt="${p.title}">
+          <div class="product-info">
+            <h2>${p.title}</h2>
+            <p class="price">$${p.price.toFixed(2)}</p>
+            <p>${p.description}</p>
+
+            <label>Size
+              <select id="sel-size">${p.variants.sizes.map(s=>`<option>${s}</option>`).join('')}</select>
+            </label>
+
+            <label>Color
+              <select id="sel-color">${p.variants.colors.map(c=>`<option>${c}</option>`).join('')}</select>
+            </label>
+
+            <label>Quantity
+              <input id="qty" type="number" min="1" value="1">
+            </label>
+
+            <div class="actions">
+              <button id="add-cart" class="btn">Add to cart</button>
+              <a class="btn ghost" href="cart.html">Go to cart</a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('add-cart').addEventListener('click', ()=>{
+        const size = document.getElementById('sel-size').value;
+        const color = document.getElementById('sel-color').value;
+        const qty = parseInt(document.getElementById('qty').value)||1;
+        addToCart({id:p.id, title:p.title, price:p.price, size, color, qty, image:p.image});
+        alert('Added to cart ✓');
+        location.href='cart.html';
+      });
+    }
+    buildProduct(product);
+  </script>
+</body>
+</html>

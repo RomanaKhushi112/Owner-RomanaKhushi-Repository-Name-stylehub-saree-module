@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login — Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Style Hub</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Login (demo)</h1>
+    <form id="login-form" class="card">
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password<input name="password" type="password" required></label>
+      <div class="actions">
+        <button class="btn" type="submit">Sign in</button>
+        <a class="btn ghost" href="shop.html">Continue as guest</a>
+      </div>
+      <p class="muted">Demo account: <strong>demo@aurora.test</strong> / password <strong>demo123</strong></p>
+    </form>
+  </main>
+
+  <script src="assets/js/users.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fm = new FormData(e.target);
+      const email = fm.get('email'), pass = fm.get('password');
+      const ok = USERS.find(u=>u.email===email && u.password===pass);
+      if(ok){
+        sessionStorage.setItem('demo_user', JSON.stringify({email:ok.email,name:ok.name}));
+        location.href='index.html';
+      } else {
+        alert('Invalid demo credentials. Use demo@aurora.test / demo123');
+      }
+    });
+  </script>
+</body>
+</html>

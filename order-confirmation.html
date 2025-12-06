@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Order confirmation — Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Style Hub</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Thank you — your order is placed</h1>
+    <div id="confirmation"></div>
+    <p><a class="btn" href="shop.html">Back to shop</a></p>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const oid = params.get('order');
+    const hist = JSON.parse(localStorage.getItem('demo_order_history')||'[]');
+    const ord = hist.find(o=>o.id===oid) || hist[hist.length-1];
+    const el = document.getElementById('confirmation');
+    if(!ord){
+      el.innerHTML = '<p>Order not found (this is a demo). You can place a new order from the shop.</p>';
+    } else {
+      el.innerHTML = `<p>Order <strong>${ord.id}</strong> — ${new Date(ord.date).toLocaleString()}</p>
+        <p>Name: ${ord.name}</p>
+        <p>Email: ${ord.email}</p>
+        <h4>Items</h4>
+        <ul>${ord.items.map(i=>`<li>${i.title} × ${i.qty} — $${(i.price*i.qty).toFixed(2)}</li>`).join('')}</ul>
+        <p class="total">Total paid (demo): $${ord.total.toFixed(2)}</p>`;
+    }
+  </script>
+</body>
+</html>

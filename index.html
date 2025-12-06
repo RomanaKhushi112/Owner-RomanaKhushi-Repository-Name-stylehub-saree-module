@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Style Hub</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>মনোমুগ্ধকর শাড়ী সমাহার</h1>
+      <p>“আত্মবিশ্বাসে ভরপুর স্টাইল—আমাদের মনোমুগ্ধকর শাড়ী কালেকশন আপনাকে করে তুলবে অনায়াসে আরও দৃষ্টিনন্দন।”</p>
+      <div class="cta-row">
+        <a class="btn" href="shop.html">কালেকশন দেখুন</a>
+        <a class="btn ghost" href="login.html">লগিন করুন</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <article>
+        <h3>রাজকীয় নকশা</h3>
+        <p>“প্রতিটি শাড়ীর নকশায় আছে ক্লাসিক সৌন্দর্য—আপনাকে করে তুলবে আরও মনোমুগ্ধকর।”</p>
+      </article>
+      <article>
+        <h3>প্রিমিয়াম ফেব্রিক</h3>
+        <p>“নরম, আরামদায়ক ও প্রিমিয়াম ফেব্রিক—পরতেই বুঝবেন আসল রাজকীয় অনুভূতি।”</p>
+      </article>
+      <article>
+        <h3>সব উৎসবে মানানসই </h3>
+        <p>“বিয়ে, পার্টি বা দৈনন্দিন—যে কোন উপলক্ষেই আমাদের শাড়ী আপনাকে করবে সবার নজরের কেন্দ্রবিন্দু।”</p>
+      </article>
+    </section>
+
+    <section class="preview-products" id="preview-products">
+      <h2>বিশেষ আকর্ষণ </h2>
+      <div class="grid" id="featured-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>Always Stay with us</small>
+    <div><button id="reset-demo" class="linkish">(clear session)</button></div>
+  </footer>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/users.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Homepage: show featured products
+    const grid = document.getElementById('featured-grid');
+    const featured = PRODUCTS.slice(0,4);
+    featured.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.title}">
+        <h4>${p.title}</h4>
+        <p class="price">&#2547;${p.price.toFixed(2)}</p>
+        <a class="btn small" href="product.html?id=${p.id}">View</a>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.getElementById('reset-demo').addEventListener('click', ()=>{
+      sessionStorage.clear();
+      localStorage.removeItem('demo_order_history');
+      location.reload();
+    });
+  </script>
+</body>
+</html>

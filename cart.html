@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cart — Style Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Style Hub</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Your Cart</h1>
+    <div id="cart-area"></div>
+    <div class="cart-actions">
+      <a class="btn ghost" href="shop.html">Continue shopping</a>
+      <a class="btn" id="checkout-btn" href="checkout.html">Proceed to Checkout</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Session-based cart; starts fresh for each demo session.</small>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function renderCart(){
+      const cart = getCart();
+      const area = document.getElementById('cart-area');
+      if(cart.length===0){
+        area.innerHTML = '<p>Your cart is empty.</p>';
+        document.getElementById('checkout-btn').style.display='none';
+        return;
+      }
+      document.getElementById('checkout-btn').style.display='inline-block';
+      let html='<table class="cart-table"><thead><tr><th>Product</th><th>Options</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>';
+      let total=0;
+      cart.forEach((it,i)=>{
+        const line = it.price*it.qty;
+        total+=line;
+        html+=`<tr>
+          <td class="prod"><img src="${it.image}" alt=""><div>${it.title}</div></td>
+          <td>${it.size} / ${it.color}</td>
+          <td><input class="qty" data-i="${i}" type="number" min="1" value="${it.qty}"></td>
+          <td>&#2547;${line.toFixed(2)}</td>
+          <td><button class="remove" data-i="${i}">Remove</button></td>
+        </tr>`;
+      });
+      html+=`</tbody><tfoot><tr><td colspan="3">Subtotal</td><td colspan="2">&#2547;${total.toFixed(2)}</td></tr></tfoot></table>`;
+      area.innerHTML = html;
+      document.querySelectorAll('.remove').forEach(btn=>btn.addEventListener('click', (e)=>{
+        removeFromCart(parseInt(e.target.dataset.i,10));
+        renderCart();
+      }));
+      document.querySelectorAll('.qty').forEach(inp=>inp.addEventListener('change', (e)=>{
+        const i = parseInt(e.target.dataset.i,10);
+        const v = Math.max(1,parseInt(e.target.value)||1);
+        updateCartQty(i,v);
+        renderCart();
+      }));
+    }
+    renderCart();
+  </script>
+</body>
+</html>
